@@ -23,6 +23,12 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # The cli and config must move together: a newer config can enable
+      # rules that an older cli does not implement.
+      commitlint:
+        patterns:
+          - "@commitlint/*"
 
   # GitHub Actions used in CI/publish workflows
   - package-ecosystem: "github-actions"
