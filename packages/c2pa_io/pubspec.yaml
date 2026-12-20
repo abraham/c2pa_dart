@@ -1,6 +1,6 @@
 name: c2pa_io
 description: Cross-platform bounded random-access byte I/O for C2PA.
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
 repository: https://github.com/abraham/c2pa_dart/tree/main/packages/c2pa_io
 issue_tracker: https://github.com/abraham/c2pa_dart/issues
 
