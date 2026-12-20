@@ -449,7 +449,9 @@ void main(List<String> arguments) {
 import 'dart:io';
 void main(List<String> arguments) {
   if (!arguments.contains('-in')) {
-    stderr.write('unable to determine file size for oneshot operation');
+    stderr.write(
+      "Error: unable to determine size of file '(null)' for oneshot operation",
+    );
     exitCode = 1;
     return;
   }

@@ -460,9 +460,12 @@ final class LocalKeyC2paSigner implements C2paReservedSizeSigner {
     try {
       return await _ed25519Signer(executable).sign(data);
     } on SubprocessSignerException catch (error) {
-      if (!error.message.toLowerCase().contains(
-        'unable to determine file size for oneshot operation',
-      )) {
+      // OpenSSL 3 reports "unable to determine file size for oneshot
+      // operation"; OpenSSL 4 reports "unable to determine size of file
+      // '(null)' for oneshot operation".
+      final message = error.message.toLowerCase();
+      if (!message.contains('unable to determine') ||
+          !message.contains('for oneshot operation')) {
         rethrow;
       }
     }
