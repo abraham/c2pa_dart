@@ -1,6 +1,6 @@
 name: c2pa_codec
 description: Deterministic CBOR, COSE structures, ISO boxes, and JUMBF for C2PA.
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
 repository: https://github.com/abraham/c2pa_dart/tree/main/packages/c2pa_codec
 issue_tracker: https://github.com/abraham/c2pa_dart/issues
 
@@ -26,7 +26,7 @@ platforms:
 
 dependencies:
   brotli: ^1.1.0
-  c2pa_io: ^0.1.0-dev.1
+  c2pa_io: ^0.1.0-dev.2
 
 dev_dependencies:
   test: ^1.26.3

@@ -1,6 +1,6 @@
 name: c2pa_crypto
 description: Cryptographic, PKI, timestamp, and revocation support for C2PA.
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
 repository: https://github.com/abraham/c2pa_dart/tree/main/packages/c2pa_crypto
 issue_tracker: https://github.com/abraham/c2pa_dart/issues
 
@@ -25,8 +25,8 @@ platforms:
   windows:
 
 dependencies:
-  c2pa_codec: ^0.1.0-dev.1
-  c2pa_io: ^0.1.0-dev.1
+  c2pa_codec: ^0.1.0-dev.2
+  c2pa_io: ^0.1.0-dev.2
   cryptography: ^2.9.0
   pointycastle: ^4.0.0
 dev_dependencies:

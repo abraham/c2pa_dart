@@ -1,3 +1,11 @@
+## 0.1.0-dev.2
+
+### Chores
+
+- add Dependabot config for pub, npm, and GitHub Actions
+- consolidate pub dependabot entries using directories array
+- group @commitlint dependabot updates
+
 ## 0.1.0-dev.1
 
 - Initial bounded random-access memory I/O.
