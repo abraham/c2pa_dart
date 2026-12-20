@@ -41,6 +41,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.2"
+  brotli:
+    dependency: transitive
+    description:
+      name: brotli
+      sha256: "7618a8e7645d7a329425acd280cfbf28885842b9c20ef1424f84228f718679ff"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   cli_config:
     dependency: transitive
     description:

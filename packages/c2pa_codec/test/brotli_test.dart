@@ -20,7 +20,7 @@ void main() {
     });
 
     test('decodes the upstream dictionary-word vector', () {
-      // From tiagohm/brotli at the vendored commit; see vectors/README.md.
+      // From tiagohm/brotli; see vectors/README.md.
       final decoded = decodeBrotli([
         0x1b,
         0x03,
