@@ -1,13 +1,14 @@
 import 'dart:typed_data';
 
-import 'brotli_vendor/decoder/decode.dart' as vendor;
-import 'brotli_vendor/exception.dart' as vendor;
+import 'package:brotli/brotli.dart' as brotli;
+
 import 'errors.dart';
 
 /// Decodes one Brotli stream with a mandatory output-size limit.
 ///
-/// The decoder stops while producing the first byte beyond [maxOutputBytes];
-/// it never accumulates the full oversized output.
+/// The decoder rejects a meta-block whose declared length would exceed
+/// [maxOutputBytes] before decompressing it, so oversized output is never
+/// accumulated.
 Uint8List decodeBrotli(List<int> input, {required int maxOutputBytes}) {
   if (maxOutputBytes < 0) {
     throw const BrotliDecodingException(
@@ -21,21 +22,16 @@ Uint8List decodeBrotli(List<int> input, {required int maxOutputBytes}) {
       'Brotli input contains a value outside the byte range',
     );
   }
-  final bytes = Uint8List.fromList(input);
   try {
-    return vendor.decodeWithLimit(bytes, maxOutputBytes);
-  } on vendor.BrotliOutputLimitException catch (error) {
+    return brotli.BrotliCodec(maxDecodedLength: maxOutputBytes).decode(input);
+  } on brotli.BrotliLimitException catch (error) {
     throw BrotliDecodingException(
       BrotliDecodingErrorCode.outputLimitExceeded,
       error.message,
     );
-  } on vendor.BrotliException catch (error) {
-    final truncated =
-        error.message.contains('end of input') ||
-        error.message == 'No more input' ||
-        error.message == 'Read after end';
+  } on brotli.BrotliException catch (error) {
     throw BrotliDecodingException(
-      truncated
+      error.message == 'Truncated input'
           ? BrotliDecodingErrorCode.truncated
           : BrotliDecodingErrorCode.malformed,
       error.message,

@@ -42,8 +42,8 @@ not encode Brotli streams, so compressed-manifest generation parity is not
 claimed. Format-level parity belongs to `c2pa_formats` and is partial for a
 number of containers.
 
-The vendored Brotli decoder retains its own MIT license under
-`lib/src/brotli_vendor`. This package is licensed under the **MIT License**
+Brotli decoding uses the pure-Dart
+[`brotli`](https://pub.dev/packages/brotli) package. This package is licensed under the **MIT License**
 ([`LICENSE`](https://github.com/abraham/c2pa_dart/blob/main/packages/c2pa_codec/LICENSE)). As an alternative, you may instead use
 this package under the **Apache License, Version 2.0**
 ([`LICENSE-APACHE`](https://github.com/abraham/c2pa_dart/blob/main/packages/c2pa_codec/LICENSE-APACHE)), so the package is offered
